@@ -6,7 +6,7 @@ Este estudio diagnostica y prioriza inspecciones de mantenimiento preventivo en 
 
 El análisis no supervisado mostró que se requieren cinco componentes principales para capturar al menos el 90% de la varianza ($\approx 97.5\%$), evidenciando colinealidad entre variables mecánicas (vibración y ultrasonido) y ortogonalidad frente a los ejes térmico-eléctrico y de presión-contaminación. En clustering (_K-means_ y _jerárquico aglomerativo_), el coeficiente de Silueta favoreció $k = 2$ ($\text{Silueta} = 0.2723$ para enlace _Ward_) y el criterio del codo, $k = 4$, confirmando que los grupos geométricos no equivalen directamente a las tres clases por el solapamiento continuo entre operación normal y fallas incipientes.
 
-En aprendizaje supervisado, las correlaciones intra-clase y la marcada heterocedasticidad entre estados invalidaron la independencia condicional de _Gaussian Naive Bayes_ y la homocedasticidad de _LDA_. Mediante validación cruzada estratificada de 5 particiones (_GridSearchCV_ con _pipelines_), el **Análisis Discriminante Cuadrático (QDA)** sin PCA y sin regularización ($\text{reg\_param} = 0.0$) obtuvo el mejor desempeño global (**F1-macro = $0.7586 \pm 0.0305$** y **log-loss = ($0.5712 \pm 0.0382$)**), confirmando su generalización en prueba (**F1-macro = 76.09%**, **log-loss = 59.9%**).
+En aprendizaje supervisado, las correlaciones intra-clase y la marcada heterocedasticidad entre estados invalidaron la independencia condicional de _Gaussian Naive Bayes_ y la homocedasticidad de _LDA_. Mediante validación cruzada estratificada de 5 particiones (_GridSearchCV_ con _pipelines_), el **Análisis Discriminante Cuadrático (QDA)** sin PCA y sin regularización ($\text{reg}_\text{param} = 0.0$) obtuvo el mejor desempeño global (**F1-macro = $0.7586 \pm 0.0305$** y **log-loss = ($0.5712 \pm 0.0382$)**), confirmando su generalización en prueba (**F1-macro = 76.09%**, **log-loss = 59.9%**).
 
 Al integrar la matriz de costos asimétricos de la empresa, la regla de **mínima pérdida esperada** modificó el 30.22% de las asignaciones (68/225) respecto a la máxima probabilidad posterior, desplazando casos limítrofes hacia alertas preventivas y reduciendo la pérdida total de 197 a 149 unidades (pérdida media de **0.8756 a 0.6622**, -24.37%). Se recomienda desplegar **QDA calibrado acoplado a la regla de decisión de mínima pérdida esperada** para priorización de órdenes de trabajo, sujeto a monitoreo de deriva de datos (_data drift_) y validación en campo.
 
@@ -68,9 +68,9 @@ $$
 
 Los cuatro clasificadores multiclase se compararon en desarrollo mediante **validación cruzada estratificada de 5 folds** (`StratifiedKFold`, mezcla con $\text{semilla} = 42$). encapsulando `StandardScaler` (y `PCA` en la segunda etapa) dentro de un `Pipeline`. Se usó `GridSearchCV` con `refit = "f1"` (**F1-macro**) y **log-loss** como métrica complementaria sobre las siguientes grillas:
 
-- **GNB**: $\text{var\_smoothing} \in \{10^{-12}, 10^{-11}, \dots, 10^{-1}\}$ (12 valores logarítmicos)
+- **GNB**: $\text{var}_\text{smoothing} \in \{10^{-12}, 10^{-11}, \dots, 10^{-1}\}$ (12 valores logarítmicos)
 - **LDA**: `solver = "svd"` y `solver` $\in \{\text{"lsqr"}, \text{"eigen"}\}$ con `shrinkage` $\in \{\text{None}, \text{"auto"}, 0.1, 0.3, 0.5, 0.7, 0.9\}$
-- **QDA**: $\text{reg\_param} \in \{0.0, 0.1, \dots, 1.0\}$ (11 valores)
+- **QDA**: $\text{reg}_\text{param} \in \{0.0, 0.1, \dots, 1.0\}$ (11 valores)
 - **Regresión Logística Multinomial**: $C \in \{10^{-3}, 10^{-2}, 10^{-1}, 10^{0}, 10^{1}, 10^{2}, 10^{3}\}$
 
 En prueba, se comparó la regla de máxima probabilidad posterior $a_{\text{MAP}}(\mathbf{x}) = \arg\max_{a} \hat{P}(Y = a \mid \mathbf{x})$ frente a la de **mínima pérdida esperada** $a_{\text{minR}}(\mathbf{x}) = \arg\min_{a} R(a \mid \mathbf{x})$, donde $R(a \mid \mathbf{x}) = \sum_{k=1}^{3} C_{ka} \hat{P}(Y = k \mid \mathbf{x})$.
