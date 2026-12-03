@@ -242,3 +242,9 @@ Para utilizar el sistema en operación industrial se recomienda:
 - **Calibración periódica de costos y capacidad**: Ajustar $C_{ka}$ según la disponibilidad real de cuadrillas, dado que la regla preventiva aumenta las alertas de falla
 - **Monitoreo de calibración y _data drift_**: Auditar continuamente la distribución de sensores y el _log-loss_ frente a hallazgos reales en terreno
 - **Incorporación de series temporales**: Integrar metadatos del equipo y tendencias temporales ($\Delta T/\Delta t$, evolución de vibración) en futuras iteraciones
+
+## Anexos
+
+- [Repositorio](https://github.com/machine-learning-udd/juptyer-naive-bayes)
+- [Notebook Jupyter](/Tarea%203.ipynb)
+- [Datos CSV](/Tarea_ML_Monitoreo_Equipos.csv)
